@@ -43,3 +43,15 @@ class Archer(Hero):
         """Подвійний постріл: дві стріли поспіль."""
         self.hit(target, self.attack)
         self.hit(target, self.attack)
+
+
+class Paladin(Hero):
+    def __init__(self, name):
+        super().__init__(name, hp=130, attack=18)
+
+    def special(self, target):
+        """Святий удар: 150% шкоди та лікування на половину цієї шкоди."""
+        damage = int(self.attack * 1.5)
+        self.hit(target, damage)
+        self.hp = min(self.max_hp, self.hp + damage // 2)
+        print(f"HP паладина {self.name}: {self.hp}")

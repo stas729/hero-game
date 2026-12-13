@@ -1,10 +1,10 @@
-from heroes import Hero, Warrior, Mage, Archer
+from heroes import Hero, Warrior, Mage, Archer, Paladin
 
-CLASSES = {"1": Warrior, "2": Mage, "3": Archer}
+CLASSES = {"1": Warrior, "2": Mage, "3": Archer, "4": Paladin}
 
 
 def main():
-    print("1 - Воїн\n2 - Маг\n3 - Лучник")
+    print("1 - Воїн\n2 - Маг\n3 - Лучник\n4 - Паладин")
     choice = input("Обери героя: ")
     while choice not in CLASSES:
         choice = input("Введи номер зі списку: ")
